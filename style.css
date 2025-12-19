@@ -1,0 +1,662 @@
+/* Disney Glassmorphism Theme */
+:root {
+  /* Disney Color Palette */
+  --disney-blue: #0063e5;
+  --disney-purple: #6421ff;
+  --disney-pink: #ff4081;
+  --disney-gold: #ffd700;
+  --disney-magenta: #e60073;
+  --disney-sky: #87ceeb;
+  --disney-magic: #9370db;
+  
+  /* Glass Effect Colors */
+  --glass-bg: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-shadow: rgba(0, 0, 0, 0.1);
+  
+  /* Character Role Colors - Enhanced */
+  --princess-gradient: linear-gradient(135deg, #ffb6c1, #ff69b4, #ff1493);
+  --villain-gradient: linear-gradient(135deg, #4b0082, #8a2be2, #9400d3);
+  --hero-gradient: linear-gradient(135deg, #1e90ff, #00bfff, #0063e5);
+  --sidekick-gradient: linear-gradient(135deg, #ff8c00, #ffa500, #ff4500);
+  --animal-gradient: linear-gradient(135deg, #8b4513, #a0522d, #d2691e);
+  --queen-gradient: linear-gradient(135deg, #8a2be2, #9370db, #ba55d3);
+  --king-gradient: linear-gradient(135deg, #daa520, #ffd700, #f0e68c);
+  --fairy-gradient: linear-gradient(135deg, #ff69b4, #ff1493, #ff00ff);
+  --magical-gradient: linear-gradient(135deg, #9370db, #ba55d3, #dda0dd);
+  --default-gradient: linear-gradient(135deg, #f8f9fa, #e9ecef, #dee2e6);
+}
+
+/* Global Styles */
+body {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Glassmorphism Banner */
+.glass-banner {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px var(--glass-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, var(--disney-blue), var(--disney-purple), var(--disney-pink));
+  opacity: 0.7;
+  z-index: -1;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: 0 8px 32px var(--glass-shadow);
+  border-radius: 20px !important;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.glass-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Content */
+.card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img-container {
+  height: 250px;
+  overflow: hidden;
+  border-radius: 15px 15px 0 0;
+  position: relative;
+}
+
+.card-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.glass-card:hover .card-img-container img {
+  transform: scale(1.1);
+}
+
+/* Character Role Backgrounds */
+.princess-role { background: var(--princess-gradient) !important; }
+.villain-role { background: var(--villain-gradient) !important; }
+.hero-role { background: var(--hero-gradient) !important; }
+.sidekick-role { background: var(--sidekick-gradient) !important; }
+.animal-role { background: var(--animal-gradient) !important; }
+.queen-role { background: var(--queen-gradient) !important; }
+.king-role { background: var(--king-gradient) !important; }
+.fairy-role { background: var(--fairy-gradient) !important; }
+.magical-role { background: var(--magical-gradient) !important; }
+.default-role { background: var(--default-gradient) !important; }
+
+/* Role-Specific Text & Button Colors */
+
+/* Princess Role - Dark red text for pink background */
+.princess-role .card-title {
+  color: #8b0000 !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.princess-role .fav-btn {
+  background: rgba(139, 0, 0, 0.25) !important;
+  border: 2px solid rgba(139, 0, 0, 0.6) !important;
+  color: #8b0000 !important;
+  font-weight: 700;
+}
+
+.princess-role .fav-btn:hover {
+  background: rgba(139, 0, 0, 0.35) !important;
+  border-color: #8b0000 !important;
+}
+
+.princess-role .action-btn {
+  background: linear-gradient(135deg, #8b0000, #b22222) !important;
+  color: white !important;
+  border: none !important;
+  font-weight: 700;
+}
+
+.princess-role small.text-dark {
+  color: #8b0000 !important;
+  font-weight: 600;
+}
+
+/* Villain Role - Gold/yellow text for purple background */
+.villain-role .card-title {
+  color: #ffcc00 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.villain-role .fav-btn {
+  background: rgba(255, 204, 0, 0.25) !important;
+  border: 2px solid rgba(255, 204, 0, 0.6) !important;
+  color: #ffcc00 !important;
+  font-weight: 700;
+}
+
+.villain-role .fav-btn:hover {
+  background: rgba(255, 204, 0, 0.35) !important;
+  border-color: #ffcc00 !important;
+}
+
+.villain-role .action-btn {
+  background: linear-gradient(135deg, #4b0082, #8a2be2) !important;
+  color: white !important;
+  border: none !important;
+  font-weight: 700;
+}
+
+.villain-role small.text-dark {
+  color: #ffcc00 !important;
+  font-weight: 600;
+}
+
+/* Hero Role - Dark blue text for light blue background */
+.hero-role .card-title {
+  color: #003366 !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.hero-role .fav-btn {
+  background: rgba(0, 51, 102, 0.25) !important;
+  border: 2px solid rgba(0, 51, 102, 0.6) !important;
+  color: #003366 !important;
+  font-weight: 700;
+}
+
+.hero-role .fav-btn:hover {
+  background: rgba(0, 51, 102, 0.35) !important;
+  border-color: #003366 !important;
+}
+
+.hero-role .action-btn {
+  background: linear-gradient(135deg, #0063e5, #1e90ff) !important;
+  color: white !important;
+  border: none !important;
+  font-weight: 700;
+}
+
+.hero-role small.text-dark {
+  color: #003366 !important;
+  font-weight: 600;
+}
+
+/* Animal Role - Dark brown text for brown background */
+.animal-role .card-title {
+  color: #3d2506 !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.animal-role .fav-btn {
+  background: rgba(61, 37, 6, 0.25) !important;
+  border: 2px solid rgba(61, 37, 6, 0.6) !important;
+  color: #3d2506 !important;
+  font-weight: 700;
+}
+
+.animal-role .fav-btn:hover {
+  background: rgba(61, 37, 6, 0.35) !important;
+  border-color: #3d2506 !important;
+}
+
+.animal-role .action-btn {
+  background: linear-gradient(135deg, #8b4513, #a0522d) !important;
+  color: white !important;
+  border: none !important;
+  font-weight: 700;
+}
+
+.animal-role small.text-dark {
+  color: #3d2506 !important;
+  font-weight: 600;
+}
+
+/* Sidekick Role - Dark orange text for orange background */
+.sidekick-role .card-title {
+  color: #cc5500 !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.sidekick-role .fav-btn {
+  background: rgba(204, 85, 0, 0.25) !important;
+  border: 2px solid rgba(204, 85, 0, 0.6) !important;
+  color: #cc5500 !important;
+  font-weight: 700;
+}
+
+.sidekick-role .fav-btn:hover {
+  background: rgba(204, 85, 0, 0.35) !important;
+  border-color: #cc5500 !important;
+}
+
+.sidekick-role .action-btn {
+  background: linear-gradient(135deg, #ff4500, #ff8c00) !important;
+  color: white !important;
+  border: none !important;
+  font-weight: 700;
+}
+
+.sidekick-role small.text-dark {
+  color: #cc5500 !important;
+  font-weight: 600;
+}
+
+/* Magical Role - Dark purple text for light purple background */
+.magical-role .card-title {
+  color: #4b0082 !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.magical-role .fav-btn {
+  background: rgba(75, 0, 130, 0.25) !important;
+  border: 2px solid rgba(75, 0, 130, 0.6) !important;
+  color: #4b0082 !important;
+  font-weight: 700;
+}
+
+.magical-role .fav-btn:hover {
+  background: rgba(75, 0, 130, 0.35) !important;
+  border-color: #4b0082 !important;
+}
+
+.magical-role .action-btn {
+  background: linear-gradient(135deg, #9370db, #ba55d3) !important;
+  color: white !important;
+  border: none !important;
+  font-weight: 700;
+}
+
+.magical-role small.text-dark {
+  color: #4b0082 !important;
+  font-weight: 600;
+}
+
+/* Queen Role - Dark purple text for purple background */
+.queen-role .card-title {
+  color: #4b0082 !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.queen-role .fav-btn {
+  background: rgba(75, 0, 130, 0.25) !important;
+  border: 2px solid rgba(75, 0, 130, 0.6) !important;
+  color: #4b0082 !important;
+  font-weight: 700;
+}
+
+.queen-role .fav-btn:hover {
+  background: rgba(75, 0, 130, 0.35) !important;
+  border-color: #4b0082 !important;
+}
+
+.queen-role .action-btn {
+  background: linear-gradient(135deg, #8a2be2, #9370db) !important;
+  color: white !important;
+  border: none !important;
+  font-weight: 700;
+}
+
+.queen-role small.text-dark {
+  color: #4b0082 !important;
+  font-weight: 600;
+}
+
+/* King Role - Dark gold text for gold background */
+.king-role .card-title {
+  color: #8b6508 !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.king-role .fav-btn {
+  background: rgba(139, 101, 8, 0.25) !important;
+  border: 2px solid rgba(139, 101, 8, 0.6) !important;
+  color: #8b6508 !important;
+  font-weight: 700;
+}
+
+.king-role .fav-btn:hover {
+  background: rgba(139, 101, 8, 0.35) !important;
+  border-color: #8b6508 !important;
+}
+
+.king-role .action-btn {
+  background: linear-gradient(135deg, #daa520, #ffd700) !important;
+  color: #8b6508 !important;
+  border: none !important;
+  font-weight: 700;
+}
+
+.king-role small.text-dark {
+  color: #8b6508 !important;
+  font-weight: 600;
+}
+
+/* Fairy Role - Dark pink text for pink background */
+.fairy-role .card-title {
+  color: #8b0051 !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.fairy-role .fav-btn {
+  background: rgba(139, 0, 81, 0.25) !important;
+  border: 2px solid rgba(139, 0, 81, 0.6) !important;
+  color: #8b0051 !important;
+  font-weight: 700;
+}
+
+.fairy-role .fav-btn:hover {
+  background: rgba(139, 0, 81, 0.35) !important;
+  border-color: #8b0051 !important;
+}
+
+.fairy-role .action-btn {
+  background: linear-gradient(135deg, #ff1493, #ff69b4) !important;
+  color: white !important;
+  border: none !important;
+  font-weight: 700;
+}
+
+.fairy-role small.text-dark {
+  color: #8b0051 !important;
+  font-weight: 600;
+}
+
+/* Default Role - Standard colors */
+.default-role .card-title {
+  color: #2c3e50 !important;
+}
+
+.default-role .fav-btn {
+  background: rgba(255, 105, 180, 0.2) !important;
+  border: 2px solid rgba(255, 105, 180, 0.5) !important;
+  color: #ff69b4 !important;
+  font-weight: 700;
+}
+
+.default-role .fav-btn:hover {
+  background: rgba(255, 105, 180, 0.3) !important;
+}
+
+.default-role .action-btn {
+  background: linear-gradient(135deg, #2c3e50, #4a6491) !important;
+  color: white !important;
+  border: none !important;
+  font-weight: 700;
+}
+
+/* Role Badges */
+.role-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 6px 15px;
+  border-radius: 25px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: rgba(0, 0, 0, 0.4) !important;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Card Body */
+.card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Favorite Button */
+.fav-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 105, 180, 0.5);
+  color: #ff69b4;
+  padding: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.3s ease;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.fav-btn:hover {
+  background: rgba(255, 105, 180, 0.2);
+  transform: scale(1.05);
+}
+
+/* Action Buttons */
+.action-btn {
+  background: linear-gradient(135deg, #2c3e50, #4a6491);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  text-align: center;
+  display: block;
+  width: 100%;
+}
+
+.action-btn:hover {
+  background: linear-gradient(135deg, #4a6491, #2c3e50);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Loading Bar */
+.loading-bar {
+  height: 6px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--disney-blue), var(--disney-purple), var(--disney-pink));
+  border-radius: 10px;
+  transition: width 0.4s ease;
+  margin: 0 auto 30px;
+  max-width: 800px;
+  box-shadow: 0 2px 10px rgba(0, 99, 229, 0.3);
+}
+
+/* Floating Heart Animation */
+.floating-heart {
+  position: absolute;
+  animation: floatUp 1s ease-out forwards;
+  font-size: 24px;
+  color: #ff1493;
+  pointer-events: none;
+  z-index: 100;
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-50px) scale(1.5); }
+}
+
+/* Pagination Buttons */
+.pagination-btn {
+  background: linear-gradient(135deg, var(--disney-blue), var(--disney-purple));
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--disney-purple), var(--disney-pink));
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.pagination-btn:disabled:hover {
+  background: linear-gradient(135deg, var(--disney-blue), var(--disney-purple));
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Page Indicator */
+.page-indicator {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  padding: 10px 25px;
+  border-radius: 50px;
+  border: 1px solid var(--glass-border);
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* Search Box Glass Effect */
+.search-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px var(--glass-shadow);
+}
+
+/* Form Controls */
+.form-control {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  color: #2c3e50;
+  padding: 12px 20px;
+}
+
+.form-control:focus {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: var(--disney-blue);
+  box-shadow: 0 0 0 0.25rem rgba(0, 99, 229, 0.25);
+}
+
+/* Responsive Grid - FIXED FOR EQUAL CARDS */
+.row-cols-1 > *, 
+.row-cols-sm-2 > *, 
+.row-cols-md-3 > *, 
+.row-cols-lg-4 > * {
+  display: flex;
+}
+
+/* Fixed card height for consistency */
+.card-content {
+  min-height: 450px;
+}
+
+@media (max-width: 768px) {
+  .row-cols-md-3 > * {
+    width: 50% !important;
+  }
+  
+  .card-img-container {
+    height: 200px;
+  }
+  
+  .card-title {
+    font-size: 1.1rem;
+  }
+  
+  .card-content {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 576px) {
+  .row-cols-md-3 > * {
+    width: 100% !important;
+  }
+  
+  .card-img-container {
+    height: 220px;
+  }
+  
+  .card-content {
+    min-height: 380px;
+  }
+}
+
+/* Animation Classes */
+.slide-in {
+  animation: slideIn 0.6s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.search-anim {
+  animation: fadeInUp 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Disney Castle Decoration */
+.disney-title {
+  background: linear-gradient(45deg, var(--disney-gold), var(--disney-pink), var(--disney-blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
